@@ -1,11 +1,13 @@
 :root {
   --text: #2c2b2e;
-  --bg: #fff;
+  --text-light:#666;
+  --border: #f5f5f5;
+  --bg-light: #d9d3f7;
   --bg-dark: #08060d;
   --text-bg-dark:lightgoldenrodyellow;
   --btn-bg: maroon;
   --text-btn-bg:white;
-  --primary-color: #3e0d99;
+  --primary-color: #360e81;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -13,7 +15,7 @@
 
   font: 16px/135% var(--sans);
   color: var(--text);
-  background: var(--bg);
+  background: trasparent;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
