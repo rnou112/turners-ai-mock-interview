@@ -1,0 +1,7 @@
+#header-container{
+    background-color: var(--bg-dark);
+    color: var(--text-bg-dark);
+    padding: 20px;
+    height: 100px;
+    display: flex;
+}

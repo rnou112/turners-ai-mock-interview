@@ -1,7 +1,8 @@
 :root {
   --text: #6b6375;
-  --text-h: #08060d;
   --bg: #fff;
+  --bg-dark: #08060d;
+  --text-bg-dark:#fff;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -25,10 +26,11 @@
 
 body {
   margin: 0;
+  width: 100%;
 }
 
 #root {
-  width: 1126px;
+  width: 100%;
   max-width: 100%;
   margin: 0 auto;
   text-align: center;

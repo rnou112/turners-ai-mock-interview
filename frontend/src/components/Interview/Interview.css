@@ -1,0 +1,27 @@
+#split-section{
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  background-color: red;
+  #questions{
+    width: 50%;
+    flex: 1;
+    background-color: green;
+    @media (max-width: 600px) {
+        width: 100%;
+        background-color: blue;
+    }
+  }
+  #feedback{
+    width: 50%;
+    background-color: orange;
+    @media (max-width: 600px) {
+        width: 100%;
+        background-color: blueviolet;
+    }
+  }
+  @media (max-width: 600px) {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
