@@ -2,8 +2,8 @@
 .card {
   position: relative;
   background: var(--bg-light);
-  border: 1px solid var(--border);
-  border-radius: 0 0 20px 20px;
+  border: 1px solid var(--bg-light-border);
+  border-radius: 10px 10px 20px 20px;
   padding: 40px 20px 20px;
   font-weight: 700;
   box-shadow: 0 4px 6px rgba(0,0,0,0.05);
