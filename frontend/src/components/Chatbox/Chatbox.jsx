@@ -12,7 +12,7 @@ import './Chatbox.css'
 
 export default function Chatbox({user, sendFeedbackData}) {
     const [interviewON, setInterViewON]=useState(false);
-    const [interviewProgress, setInterviewProgress]=useState({})
+    const [interviewProgress, setInterviewProgress]=useState([])
     const [currentIndex, setCurrentIndex]=useState(0);  
     const [title, setTitle]=useState("");
     const [answer, setAnswer]=useState("");
@@ -70,7 +70,18 @@ export default function Chatbox({user, sendFeedbackData}) {
                     </div>         
                 </div>      
                 <div id="text-area">
-                    {JSON.stringify(interviewProgress)}<br/>
+                    {interviewProgress.map((item) => (
+                    <div className="single-turn">
+                        <div className="interviewer-box">
+                            <span>{item.Question}</span>
+                        </div>
+                        {item.Answer!=="" && (
+                        <div className="candidate-box">
+                            <span>{item.Answer}</span>
+                        </div>
+                        )}
+                    </div>
+                    ))}
                 </div>
                 <div id="answer-submit">
                     <div className='left-item'>

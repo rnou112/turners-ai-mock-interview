@@ -1,1 +1,1 @@
-export const MAX_QUESTIONS = 2
+export const MAX_QUESTIONS = 4

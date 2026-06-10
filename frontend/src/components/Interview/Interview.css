@@ -55,7 +55,7 @@
       margin: 0px;
     }
     div#profile{
-      width:35%;
+      width:25%;
       background-color:var(--secondary-color);
       @media (max-width: 620px) {
        width:100%;
