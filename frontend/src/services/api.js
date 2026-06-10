@@ -16,7 +16,7 @@ export async function getNextQuestion() {
    return "I am a random question"
 }
 
-export async function getFeedback(formData) {
+export async function getFeedback() {
     /*
     const response = await fetch(`${API_HOST}/vehicle`, {
         method: 'POST',
@@ -28,5 +28,7 @@ export async function getFeedback(formData) {
     }
     return response.json();
     */
-   return "Feedback"
+   const feedbackText = `Based on your responses, we recommend focusing on improving your data structures and algorithms skills. Consider practicing coding problems on platforms like LeetCode or HackerRank to enhance your problem-solving abilities. Additionally, reviewing system design concepts and practicing mock interviews can help you perform better in future interviews. Keep up the good work and continue honing your skills!
+           We appreciate your participation in our AI Mock Interview. Your insights and feedback are invaluable to us as we strive to improve our platform. Thank you for taking the time to share your thoughts with us!` 
+   return feedbackText
 }

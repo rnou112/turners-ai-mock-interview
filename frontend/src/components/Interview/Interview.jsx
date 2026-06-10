@@ -10,7 +10,13 @@ import './Interview.css'
 
 export default function Interview() {
     const [showFeedback, setShowFeedback] = useState(false)
-    const[ feedback, setFeedback] = useState("")
+    const [feedback, setFeedback] = useState("")
+   
+    const handleTriggerFeedback = (feedback) => {
+        setFeedback(feedback);
+        setShowFeedback(true)
+    };
+
     const feedbackText = `Based on your responses, we recommend focusing on improving your data structures and algorithms skills. Consider practicing coding problems on platforms like LeetCode or HackerRank to enhance your problem-solving abilities. Additionally, reviewing system design concepts and practicing mock interviews can help you perform better in future interviews. Keep up the good work and continue honing your skills!
         We appreciate your participation in our AI Mock Interview. Your insights and feedback are invaluable to us as we strive to improve our platform. Thank you for taking the time to share your thoughts with us!` 
     const lines= Math.ceil(countWords(feedbackText) / 10);
@@ -25,10 +31,11 @@ export default function Interview() {
         }
     }, []);
 
+    /*
     const feedbackEvent = () => {
         setShowFeedback(true)
         setFeedback(feedbackText)
-    }
+    }*/
 
     return (
         <div ref={interviewSection} id="split-section">
@@ -40,7 +47,7 @@ export default function Interview() {
                     </div>
                     )}
                     <div id="mock">
-                        <ChatBox triggerFeedBack={feedbackEvent} user={data.user}/>                  
+                        <ChatBox sendFeedbackData={handleTriggerFeedback} user={data.user}/>                  
                     </div>  
                 </div>
             </div>

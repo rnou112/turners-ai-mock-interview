@@ -2,15 +2,15 @@ import { useState} from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-import {prepareInterview, findObjectByKeyValue} from '../../utils/index.js'
-import {getNextQuestion} from '../../services/api.js'
+import {prepareInterview} from '../../utils/index.js'
+import {getNextQuestion,getFeedback} from '../../services/api.js'
 import {MAX_QUESTIONS} from '../../constants/index.js'
 
 import Button from '../shared/Button/Button';
 import Textbox from '../shared/Textbox/Textbox';
 import './Chatbox.css'
 
-export default function Chatbox({user}) {
+export default function Chatbox({user, sendFeedbackData}) {
     const [interviewON, setInterViewON]=useState(false);
     const [interviewProgress, setInterviewProgress]=useState({})
     const [currentIndex, setCurrentIndex]=useState(0);  
@@ -44,7 +44,9 @@ export default function Chatbox({user}) {
         setInterviewProgress(temp);
         setAnswer("");        
         if(interviewProgress.length===MAX_QUESTIONS){
-            setInterViewON(false)
+            //setInterViewON(false)
+            const feedback=await getFeedback();
+            sendFeedbackData(feedback)
         }
         else{
             setCurrentIndex(currentIndex => currentIndex + 1);
