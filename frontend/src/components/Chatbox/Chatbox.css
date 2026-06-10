@@ -1,0 +1,45 @@
+#chat-box{
+    padding:20px;
+    display: flex;
+    flex-direction: column;
+    h2{
+        color:var(--secondary-color);
+        padding:5px 5px 0px 10px;
+    }
+    div#questions{
+        margin-top:30px;
+        padding:0px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        label{
+            margin-bottom:3px;
+            color:var(--primary-color);
+            font-weight: 600;
+            font-size:18px;
+        }
+        div#title-start{
+            width:60%;
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        div#text-area{
+            height:280px;
+            width:100%;
+            border: 1px dotted var(--bg-light-border);
+            margin-bottom: 5px;
+        }
+        div#answer-submit{
+            width:100%;
+            display: flex;
+        }
+    }
+}
+
+.left-item{
+    width:80%;
+}
+.right-item{
+    width:20%;
+}

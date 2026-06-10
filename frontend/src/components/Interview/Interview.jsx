@@ -1,5 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import {countWords} from '../../utils/index.js'
+import data from '../../data/profiles.json'
+
+import ChatBox from '../Chatbox/Chatbox.jsx'
+import Profile from '../Profile/Profile.jsx'
 
 import './Interview.css'
 
@@ -21,18 +25,22 @@ export default function Interview() {
         }
     }, []);
 
-    const triggerFeedbackEvent = () => {
+    const feedbackEvent = () => {
         setShowFeedback(true)
         setFeedback(feedbackText)
     }
 
     return (
         <div ref={interviewSection} id="split-section">
-            <div id="title-questions">
-                <div id="inner-title-questions">
-                    <h2>AI Mock Interview</h2>
-                    <div className="center">
-                        <input type="button" value="Feedback" onClick={() => triggerFeedbackEvent()} />
+            <div id="left-section">
+                <div id="profile-mock">
+                    {!showFeedback && (
+                    <div id="profile">
+                        <Profile user={data.user}/>
+                    </div>
+                    )}
+                    <div id="mock">
+                        <ChatBox triggerFeedBack={feedbackEvent} user={data.user}/>                  
                     </div>  
                 </div>
             </div>

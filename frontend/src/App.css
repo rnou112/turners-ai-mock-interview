@@ -12,3 +12,7 @@
   place-items: center;
   flex-grow: 1;
 }
+
+.italicize{
+  font-style: italic;
+}

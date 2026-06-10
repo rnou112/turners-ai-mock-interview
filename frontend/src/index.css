@@ -9,7 +9,12 @@
   --text-bg-dark:lightgoldenrodyellow;
   --btn-bg: maroon;
   --text-btn-bg:white;
-  --primary-color: #1d0350;
+  --primary-color: #07273a;
+  --secondary-color:rgb(85, 85, 10);
+
+  --disabled-border:#999999;
+  --disabled-bg:#cccccc;
+  --disabled-color:#666666;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;

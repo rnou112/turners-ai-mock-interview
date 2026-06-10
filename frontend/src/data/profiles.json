@@ -1,0 +1,11 @@
+{
+    "user": 
+        { 
+            "Id":1, 
+            "FirstName": "Riffat", 
+            "LastName": "Nourin", 
+            "ImageFile": "riffat.jpg",
+            "Designation": "Junior Full Stack Developer",
+            "Skills" : ["React.js", "C#", "Node.js", "html", "css"]
+        }      
+}
