@@ -1,7 +1,7 @@
 import './Textbox.css';
 
 export default function Textbox({
-    placeholder, variant, textChange, value
+    placeholder, variant, textChange, value, disabled
     })
   {
     return(
@@ -11,6 +11,7 @@ export default function Textbox({
       className={`txt txt-${variant}`}
       placeholder={placeholder}
       onChange={textChange}
+      disabled={disabled || false}
      >
     </input>
     )

@@ -10,3 +10,12 @@
     border-top-left-radius:15px;
     border-bottom-left-radius: 15px;
 }
+
+text:disabled,
+text[disabled] {
+    border: 1px solid var(--disabled-border);
+    background-color: var(--disabled-bg);
+    color:var(--disabled-color);
+    cursor: not-allowed; 
+    height: 38px;
+}

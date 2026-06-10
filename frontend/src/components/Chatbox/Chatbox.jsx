@@ -44,7 +44,7 @@ export default function Chatbox({user, sendFeedbackData}) {
         setInterviewProgress(temp);
         setAnswer("");        
         if(interviewProgress.length===MAX_QUESTIONS){
-            //setInterViewON(false)
+            setInterViewON(false)
             const feedback=await getFeedback();
             sendFeedbackData(feedback)
         }
@@ -74,7 +74,7 @@ export default function Chatbox({user, sendFeedbackData}) {
                 </div>
                 <div id="answer-submit">
                     <div className='left-item'>
-                        <Textbox placeholder="Type your answer here" value={answer} textChange={onAnswerChange}/> 
+                        <Textbox placeholder="Type your answer here" value={answer} disabled={!interviewON} textChange={onAnswerChange}/> 
                     </div>
                     <div className='right-item'>
                         <Button label="Submit" buttonClick={submitAnswer} disabled={!interviewON}/>
