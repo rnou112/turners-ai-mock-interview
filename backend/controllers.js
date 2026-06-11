@@ -8,15 +8,19 @@ export async function getNextQuestion(req,res) {
         }
         const {current_role, next_role,skills, interview_progress} = req.body;
     
-        const promptText=`You are conducting an interview for the role of ${next_role}. For this interview, candidate will be asked a series of questions.
+        const promptText=`You are conducting an interview for the role of ${next_role}. 
+            For this interview, candidate will be asked a series of questions.
             Candidate's current role is ${current_role}, and candidate's current skills include ${skills}
-            The current interview progress is provided below, alongwithnthe sequence in which questions were asked
+            The current interview progress is provided below, alongwith the sequence in which questions were asked
             ${interview_progress}
-            You job is to provide the next question for the interview based on candidate's current profile, the position he is being interviewed for and the interview progress provided to you.
+            You job is to provide the next question for the interview based on 
+            candidate's current profile, the position he is being interviewed for,
+            and the interview progress provided to you.
             Only provide the text for question, do not add any extra detail`
         
-        const message=await getAIResponse(promptText)
-        //const response = {'next_message': 'I am next question'};
+        const message = 'I am next question';
+
+        //const message=await getAIResponse(promptText)
         const response = {'next_message': message};
         res.status(200).json(response);
     } 
@@ -31,19 +35,21 @@ export async function getFeedback(req,res) {
         if (!req.body || Object.keys(req.body).length === 0){
             return res.status(400).json({ error: 'Provide valid input data' });
         }
-        const {next_role, interview_progress} = req.body;
+        const {current_role, next_role,skills, interview_progress} = req.body;
     
         const promptText=
                 `You have just finished conducting a job interview for the role of ${next_role}. 
                 For this interview, candidate was asked a series of questions. 
-                The interview progress in the array form is provided below, which contains questions alongwith their answers.
+                Candidate's current role is ${current_role}, and candidate's current skills include ${skills}
+                The interview progress in the form of array is provided below, which contains questions alongwith their answers.
                 ${interview_progress}
                 Your job is to provide feedback on this interview, while telling candidate about weaknesses and strengths.
-                Only provide the text for feedback, do not add any extra detail`                
+                Only provide the text for feedback, do not add any extra detail or markup`                
 
-        const feedback=await getAIResponse(promptText)
-        //const response = {'feedback': 'I am feedback'};
-        const response = {'feedback': feedback};
+        const response = {'feedback': 'I am feedback for your interview'};
+
+        //const feedback=await getAIResponse(promptText) 
+        //const response = {'feedback': feedback};
         res.status(200).json(response);
     } 
     catch (err) {
@@ -59,12 +65,6 @@ async function getAIResponse(promptText) {
 
     try {
         const result = await model.generateContent([
-            /*{
-                inlineData: {
-                mimeType: "application/json",
-                data: interviewProgress,
-                },
-            },*/
             { 
                 text:  promptText
             },

@@ -21,7 +21,7 @@ app.post('/question',  async (req, res) => {
       res.json(data);  //JSON.parse(data)
     }
      catch (err) {
-      res.status(500).json(`❌ Question API failed: ${err.message}`);
+      return res.status(500).json(`❌ Question API failed: ${err.message}`);
      }
 });
 
