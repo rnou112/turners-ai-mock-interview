@@ -14,7 +14,7 @@ export default function Chatbox({user, sendFeedbackData}) {
     const [interviewON, setInterViewON]=useState(false);
     const [interviewProgress, setInterviewProgress]=useState([])
     const [currentIndex, setCurrentIndex]=useState(0);  
-    const [title, setTitle]=useState("");
+    const [title, setTitle]=useState("Intermediate full stack developer");
     const [answer, setAnswer]=useState("");
 
     const onStartClick= ()=>{
@@ -24,7 +24,6 @@ export default function Chatbox({user, sendFeedbackData}) {
         }
         setInterViewON(true);
         setInterviewProgress(prepareInterview(user.FirstName,title));  
-        //Display question
     }
     const onTitleChange = (e) => {
         setTitle(e.target.value);
@@ -37,20 +36,25 @@ export default function Chatbox({user, sendFeedbackData}) {
             toast.error("Enter your answer to the last question", { position: "top-right" });
             return;
         }
+        // Update interview progress with answer of current question 
         const currentQuestion=interviewProgress[currentIndex];
         currentQuestion.Answer=answer;
         const temp=[...interviewProgress]
         temp.splice(currentIndex, 1, currentQuestion)
         setInterviewProgress(temp);
-        setAnswer("");        
+
+        // Refresh answer box and prepare form data for next API call
+        setAnswer("");  
+        const payload= {next_role:title,interview_progress:interviewProgress,current_role:user.Designation, skills:user.Skills}
+
         if(interviewProgress.length===MAX_QUESTIONS){
             setInterViewON(false)
-            const feedback=await getFeedback();
+            const feedback=await getFeedback(payload);
             sendFeedbackData(feedback)
         }
         else{
+            const nextQuestion=await getNextQuestion(payload);
             setCurrentIndex(currentIndex => currentIndex + 1);
-            const nextQuestion=await getNextQuestion();
             setInterviewProgress([...interviewProgress, {Id:currentIndex+2, Question:nextQuestion, Answer:''}])
         }
     }
@@ -71,7 +75,7 @@ export default function Chatbox({user, sendFeedbackData}) {
                 </div>      
                 <div id="text-area">
                     {interviewProgress.map((item) => (
-                    <div className="single-turn">
+                    <div className="single-turn" key={item.Id}>
                         <div className="interviewer-box">
                             <span>{item.Question}</span>
                         </div>
