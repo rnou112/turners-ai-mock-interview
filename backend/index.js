@@ -17,21 +17,29 @@ app.use(express.json());
 
 app.post('/question',  async (req, res) => {
     try {
-      const data = await getNextQuestion(req,res);
-      res.json(data);  //JSON.parse(data)
+      if(!req.body || Object.keys(req.body).length === 0){
+        return res.status(400).json({ error: 'Provide valid input data' });
+      }
+
+      const data = await getNextQuestion(req);
+      return res.json(data); 
     }
-     catch (err) {
-      return res.status(500).json(`❌ Question API failed: ${err.message}`);
+    catch (err) {
+        return res.status(500).json(`❌ Question API failed: ${err.message}`);
      }
 });
 
-app.post('/feedback',  async (req, res) => {
+app.post('/feedback',  async (req,res) => {
     try {
-      const data = await getFeedback(req,res);
-      res.json(data); 
+      if(!req.body || Object.keys(req.body).length === 0){
+        return res.status(400).json({ error: 'Provide valid input data' });
+      }
+
+      const data = await getFeedback(req);
+      return res.json(data); 
     }
      catch (err) {
-      res.status(500).json(`❌ Feedback API failed: ${err.message}`);
+        return res.status(500).json(`❌ Feedback API failed: ${err.message}`);
      }
 });
 
