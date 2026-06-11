@@ -4,7 +4,7 @@
             "Id":1, 
             "FirstName": "Riffat", 
             "LastName": "Nourin", 
-            "ImageFile": "riffat.jpg",
+            "ImageFile": "riffat2.jpg",
             "Designation": "Junior Full Stack Developer",
             "Skills" : ["React.js", "C#", "Node.js", "html", "css"]
         }      

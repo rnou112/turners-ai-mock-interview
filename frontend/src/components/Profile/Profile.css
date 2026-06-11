@@ -1,0 +1,74 @@
+#profile-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: start;
+    gap:20px;
+    padding:20px;
+    color:var(--text-btn-bg);
+    span{
+        font-size: smaller;
+    }
+}
+
+#pic-name{
+    display: flex;
+    gap:10px;
+    align-items: center;  
+    h3{
+        color:var(--text-btn-bg);
+        font-weight: 600;
+        font-size: larger;
+        padding:5px;
+    }
+    margin-bottom: 20px;
+}
+
+/* Container for the profile image */
+#pic-container {
+    width: 80px;              /* Set desired size */
+    height: 80px;
+  }
+
+.circled-pic{
+    border-radius: 50%;        /* Makes it a circle */
+    overflow: hidden;          /* Ensures image stays inside circle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    img {
+        max-width: 100%;  /* Prevents image from exceeding container width */
+        max-height: 100%; /* Prevents image from exceeding container height */
+        height: auto;     /* Maintains aspect ratio */
+        display: block;   /* Removes inline spacing issues */
+        object-fit: contain; /* Ensures full image fits inside without cropping */
+    }
+}
+
+.key-value-box{
+    display: flex;
+    flex-direction: column;
+}
+
+.key-label{
+    margin-top:20px;
+    box-sizing: border-box;
+    display: inline-block;
+    width: fit-content;
+    background-color: var(--bg-light);
+    color:var(--primary-color);
+    border-radius:5px;
+    padding:1%;
+}
+
+.key-value{
+    display: flex;
+    ul {
+        list-style-type: square;      
+        margin-left:3px;            
+        padding: 10;    
+    }
+    li{
+        text-align: left;
+    }
+}
