@@ -5,8 +5,7 @@ import express from 'express';
 import cors from 'cors';
 
 import { getFeedback,getNextQuestion } from './controllers.js';
-const envPath = path.resolve('backend', '', '.env');
-dotenv.config({ path: envPath });
+dotenv.config({ path: 'backend/.env' });
 
 const PORT=parseInt(process.env.API_PORT);
 const app = express();
