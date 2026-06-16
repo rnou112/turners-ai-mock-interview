@@ -22,9 +22,7 @@ This mission requires creating a Mock Job Interview application, to help with Tu
     &emsp;npm install
 - Set environment variables
     &emsp;VITE_API_HOST     // The API host used in fetch API calls, from frontend
-
     &emsp;API_PORT          // The API port for running backend APIs
-
     &emsp;GEMINI_API_KEY    // The Google key to make generative API calls
-    
+
 
