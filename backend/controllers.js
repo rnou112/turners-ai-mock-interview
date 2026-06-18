@@ -30,13 +30,13 @@ export async function getFeedback(req) {
     try{
 
         const {current_role, next_role,skills, interview_progress} = req.body;
-    
+      
         const promptText=
             `You have just finished conducting a job interview for the role of ${next_role}. 
             For this interview, candidate was asked a series of questions. 
-            Candidate's current role is ${current_role}, and candidate's current skills include ${skills}
+            Candidate's current role is ${current_role}, and candidate's current skills include ${JSON.stringify(skills)}
             The interview progress in the form of array is provided below, which contains questions alongwith their answers.
-            ${interview_progress}
+            ${JSON.stringify(interview_progress)}
             Your job is to provide feedback on this interview, while telling candidate about weaknesses and strengths.
             Only provide the text for feedback, do not add any extra detail or markup.
             Limit your feedback to approx 100 words.`                
@@ -56,7 +56,8 @@ export async function getFeedback(req) {
 async function getAIResponse(promptText) {
     
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash"});
+    //const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash"});
+    const model = genAI.getGenerativeModel({ model: "gemini-3.1-flash-lite"})
 
     try {
         const result = await model.generateContent([

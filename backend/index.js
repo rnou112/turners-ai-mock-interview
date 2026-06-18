@@ -1,15 +1,18 @@
 
 import dotenv from 'dotenv';
-import path from 'path'
+import findConfig from 'find-config';
+
+const envPath = findConfig('.env'); 
+dotenv.config({ path: envPath});
+
 import express from 'express';
 import cors from 'cors';
 
 import { getFeedback,getNextQuestion } from './controllers.js';
-dotenv.config({ path: 'backend/.env' });
+
 
 const PORT=parseInt(process.env.API_PORT);
 const app = express();
-
 app.use(cors());
 app.use(express.json()); 
 

@@ -9,7 +9,7 @@ This mission requires creating a Mock Job Interview application, to help with Tu
 
 # Prerequisites
 - Node js 22+
-- Google Gemeni API key
+- Google Gemini API key
 
 
 ## Setup and Installation
@@ -21,8 +21,16 @@ This mission requires creating a Mock Job Interview application, to help with Tu
     &emsp;cd backend  
     &emsp;npm install
 - Set environment variables
-    &emsp;VITE_API_HOST     // The API host used in fetch API calls, from frontend
-    &emsp;API_PORT          // The API port for running backend APIs
-    &emsp;GEMINI_API_KEY    // The Google key to make generative API calls
+    - VITE_API_HOST     // The API host used in fetch API calls
+    - API_PORT          // The API port for running backend APIs
+    - GEMINI_API_KEY    // The Google key to make generative API calls
 
 
+## Run Dev Enviroment
+
+- Frontend  
+    &emsp;cd frontend  
+    &emsp;npm run dev
+- Backend  
+    &emsp;cd backend  
+    &emsp;npm start
